@@ -1,4 +1,4 @@
-# File: prepare_corpus.py
+# File: read_data.py
 # Purpose: Reads data from parallel text files and consolidates it into a single raw CSV file.
 
 import pandas as pd
@@ -9,8 +9,7 @@ import os
 # ===================================================================
 def read_parallel_files(en_path, sa_path):
     """
-    Reads parallel English and Sanskrit files line by line and returns a DataFrame.
-    This handles both .sa and .sn extensions for Sanskrit.
+    Reads parallel English and Marathi files line by line and returns a DataFrame.
     """
     eng_lines, sa_lines = [], []
     try:
@@ -26,7 +25,7 @@ def read_parallel_files(en_path, sa_path):
             eng_lines = eng_lines[:min_len]
             sa_lines = sa_lines[:min_len]
 
-        return pd.DataFrame({'English': eng_lines, 'Sanskrit': sa_lines})
+        return pd.DataFrame({'English': eng_lines, 'Marathi': sa_lines})
 
     except FileNotFoundError as e:
         print(f"Warning: Could not find files for a pair. Error: {e}. Skipping.")
@@ -40,19 +39,12 @@ if __name__ == "__main__":
     print("Starting data consolidation from parallel text files...")
     
     # Define the base path to your corpus
-    base_path = '../parallel-corpus/data/' # Adjust if your script is in a different location
+    base_path = '..' # Adjust if your script is in a different location
 
     # List of all data sources based on your screenshot
-    # Each item is a tuple: (folder_name, english_file, sanskrit_file)
+    # Each item is a tuple: (folder_name, english_file, marathi_file)
     data_sources = [
-        ('bible', 'bible.en', 'bible.sa'),
-        ('gitasopanam', 'gitasopanam.en', 'gitasopanam.sa'),
-        ('itihasa/data', 'train.en', 'train.sn'), # Note the .sn extension
-        ('itihasa/data', 'test.en', 'test.sn'),   # Including test set from itihasa
-        ('itihasa/data', 'dev.en', 'dev.sn'),     # Including dev set from itihasa
-        ('mkb', 'mkb.en', 'mkb.sa'),
-        ('nios', 'nios.en', 'nios.sa'),
-        ('spoken-tutorials', 'spoken.en', 'spoken.sa')
+        ('parallel-corpus-mr-en', 'train.en', 'train.mr'),
     ]
 
     # A list to hold all the dataframes we load
@@ -72,7 +64,7 @@ if __name__ == "__main__":
     full_df = pd.concat(all_dataframes, ignore_index=True)
     
     # Define the output path for the raw, consolidated data
-    output_path = os.path.join(base_path, 'raw_corpus.csv')
+    output_path = os.path.join(base_path, 'parallel-corpus-mr-en', 'raw_corpus_mr-en.csv')
     
     # Save the dataframe to a CSV file
     full_df.to_csv(output_path, index=False)

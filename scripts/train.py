@@ -15,10 +15,10 @@ from model import Seq2SeqTransformer
 # =============================================================================
 # 1. HYPERPARAMETERS & CONFIGURATION
 # =============================================================================
-DATA_PATH = '../parallel-corpus/data/final_data/'
-TOKENIZER_PATH = 'english_sanskrit_bpe_tokenizer.json'
-CHECKPOINT_PATH = '../models/training_checkpoint.pth' # For resuming training
-BEST_MODEL_SAVE_PATH = '../models/best_model.pth'      # For the final inference model
+DATA_PATH = '../parallel-corpus-mr-en/final_data/'
+TOKENIZER_PATH = 'english_marathi_bpe_tokenizer.json'
+CHECKPOINT_PATH = '../models/training_checkpoint-en-mr.pth' # For resuming training
+BEST_MODEL_SAVE_PATH = '../models/best_model-en-mr.pth'      # For the final inference model
 
 # Model Hyperparameters 
 NUM_ENCODER_LAYERS = 2
@@ -31,7 +31,7 @@ DROPOUT = 0.1
 # Training Hyperparameters 
 BATCH_SIZE = 4 
 ACCUMULATION_STEPS = 4
-NUM_EPOCHS = 10
+NUM_EPOCHS = 5
 LEARNING_RATE = 0.0001
 
 # =============================================================================

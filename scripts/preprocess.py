@@ -5,31 +5,31 @@ from sklearn.model_selection import train_test_split
 import os
 
 # --- FINAL CORRECT IMPORT, BASED ON YOUR SYSTEM'S OUTPUT ---
-from sanskrit_parser import Parser
+# from sanskrit_parser import Parser
 
 # --- 1. Sandhi Splitting Function (Final Version) ---
-def apply_sandhi_splitting(df, column_name='Sanskrit'):
-    """Applies Sandhi splitting using the sanskrit-parser library."""
-    print("Initializing Sanskrit parser...")
-    # --- FINAL CORRECT INSTANTIATION ---
-    parser = Parser()
+# def apply_sandhi_splitting(df, column_name='Sanskrit'):
+#     """Applies Sandhi splitting using the sanskrit-parser library."""
+#     print("Initializing Sanskrit parser...")
+#     # --- FINAL CORRECT INSTANTIATION ---
+#     parser = Parser()
     
-    print("Applying Sandhi splitting... This can take several minutes.")
+#     print("Applying Sandhi splitting... This can take several minutes.")
     
-    def split_sentence(sentence):
-        """Wrapper function for a single sentence."""
-        if not isinstance(sentence, str) or not sentence:
-            return sentence
-        try:
-            split_string = parser.split_sandhi(sentence)
-            return str(split_string) # Ensure output is a string
-        except Exception as e:
-            return sentence
+#     def split_sentence(sentence):
+#         """Wrapper function for a single sentence."""
+#         if not isinstance(sentence, str) or not sentence:
+#             return sentence
+#         try:
+#             split_string = parser.split_sandhi(sentence)
+#             return str(split_string) # Ensure output is a string
+#         except Exception as e:
+#             return sentence
 
-    df[column_name] = df[column_name].apply(split_sentence)
+#     df[column_name] = df[column_name].apply(split_sentence)
     
-    print("Sandhi splitting complete.")
-    return df
+#     print("Sandhi splitting complete.")
+#     return df
 
 # --- 2. Data Splitting Function (Unchanged) ---
 def split_data(df):
@@ -40,13 +40,13 @@ def split_data(df):
 
 # --- 3. File Writing Function (Unchanged) ---
 def write_to_files(df, split_name, path):
-    """Writes the English and Sanskrit columns of a DataFrame to separate text files."""
+    """Writes the English and Marathi columns of a DataFrame to separate text files."""
     en_path = os.path.join(path, f"{split_name}.en")
-    sa_path = os.path.join(path, f"{split_name}.sa")
+    sa_path = os.path.join(path, f"{split_name}.mr")
     
     df['English'].to_csv(en_path, index=False, header=False, encoding='utf-8')
-    df['Sanskrit'].to_csv(sa_path, index=False, header=False, encoding='utf-8')
-    print(f"Wrote {split_name}.en and {split_name}.sa")
+    df['Marathi'].to_csv(sa_path, index=False, header=False, encoding='utf-8')
+    print(f"Wrote {split_name}.en and {split_name}.mr")
 
 
 # ===================================================================
@@ -54,9 +54,9 @@ def write_to_files(df, split_name, path):
 # ===================================================================
 if __name__ == "__main__":
     
-    base_path = '../parallel-corpus'
-    input_path = os.path.join(base_path, 'data', 'raw_corpus.csv')
-    output_path = os.path.join(base_path, 'data', 'final_data')
+    base_path = '../parallel-corpus-mr-en'
+    input_path = os.path.join(base_path, 'raw_corpus_mr-en.csv')
+    output_path = os.path.join(base_path, 'final_data')
 
     os.makedirs(output_path, exist_ok=True)
     
@@ -65,12 +65,12 @@ if __name__ == "__main__":
     print(f"Loaded {len(df)} raw pairs.")
 
     df['English'] = df['English'].str.lower().str.strip()
-    df['Sanskrit'] = df['Sanskrit'].str.strip()
-    df.dropna(subset=['English', 'Sanskrit'], inplace=True)
+    df['Marathi'] = df['Marathi'].str.strip()
+    df.dropna(subset=['English', 'Marathi'], inplace=True)
     df.drop_duplicates(inplace=True)
     print(f"Pairs after cleaning and dropping duplicates: {len(df)}")
     
-    df = apply_sandhi_splitting(df)
+    # df = apply_sandhi_splitting(df)
 
     train_df, dev_df, test_df = split_data(df)
     print(f"Data split: {len(train_df)} train, {len(dev_df)} dev, {len(test_df)} test.")

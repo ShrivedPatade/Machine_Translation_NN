@@ -9,17 +9,17 @@ from tokenizers.pre_tokenizers import Whitespace
 
 # --- Configuration ---
 # Path to the directory containing our final train/dev/test files
-FINAL_DATA_PATH = '../parallel-corpus/data/final_data/'
+FINAL_DATA_PATH = '../parallel-corpus-mr-en/final_data/'
 # The vocabulary size for our tokenizer
-VOCAB_SIZE = 32000
+VOCAB_SIZE = 50000
 # The final name for our saved tokenizer file
-TOKENIZER_SAVE_PATH = "english_sanskrit_bpe_tokenizer.json"
+TOKENIZER_SAVE_PATH = "english_marathi_bpe_tokenizer.json"
 
 # --- 1. Gather the training files ---
 # We ONLY train the tokenizer on the training set to avoid data leakage
 files_to_train_on = [
     os.path.join(FINAL_DATA_PATH, 'train.en'),
-    os.path.join(FINAL_DATA_PATH, 'train.sa')
+    os.path.join(FINAL_DATA_PATH, 'train.mr')
 ]
 
 # Check if the training files actually exist
