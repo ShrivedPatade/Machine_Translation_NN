@@ -11,7 +11,7 @@ class TranslationDataset(Dataset):
         self.tokenizer = Tokenizer.from_file(tokenizer_path)
 
         en_path = os.path.join(data_path, f"{split}.en")
-        sa_path = os.path.join(data_path, f"{split}.sa")
+        sa_path = os.path.join(data_path, f"{split}.mr")
 
         with open(en_path, 'r', encoding='utf-8') as f:
             self.english_sentences = [line.strip() for line in f.readlines()]
@@ -67,8 +67,8 @@ def get_dataloader(data_path, tokenizer_path, split, batch_size):
 
 # --- Example of how to use it ---
 if __name__ == '__main__':
-    DATA_PATH = '../parallel-corpus/data/final_data/'
-    TOKENIZER_PATH = 'english_sanskrit_bpe_tokenizer.json'
+    DATA_PATH = '../parallel-corpus-mr-en/final_data/'
+    TOKENIZER_PATH = 'english_marathi_bpe_tokenizer.json'
     BATCH_SIZE = 4 # Small batch size for testing
 
     train_loader = get_dataloader(DATA_PATH, TOKENIZER_PATH, 'train', BATCH_SIZE)

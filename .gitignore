@@ -6,6 +6,9 @@ __pycache__/
 # C extensions
 *.so
 
+parallel-corpus-mr-en/
+models/
+
 # Distribution / packaging
 .Python
 build/
